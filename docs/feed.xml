@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>毎朝ニュース</title>
+    <link>https://gonzi1122.github.io/morning-news</link>
+    <language>ja</language>
+    <description>前日6時から当日6時までの主要ニュースを、毎朝音声でお届けします。</description>
+    <itunes:author>毎朝ニュース</itunes:author>
+    <itunes:explicit>false</itunes:explicit>
+    <item>
+      <title>2026年12月25日の毎朝ニュース</title>
+      <description>地域のニュース</description>
+      <pubDate>Fri, 25 Dec 2026 06:00:00 +0900</pubDate>
+      <guid isPermaLink="false">20261225</guid>
+      <enclosure url="https://gonzi1122.github.io/morning-news/audio/20261225.mp3" length="1548144" type="audio/mpeg"/>
+      <itunes:duration>247</itunes:duration>
+    </item>
+  </channel>
+</rss>
