@@ -12,7 +12,7 @@ podcast:
 #   claude : 有料。最も自然（ANTHROPIC_API_KEY が必要）
 summarizer:
   provider: gemini
-  model: ""            # 空なら既定モデル。Geminiの名称変更時はここで指定
+  model: "gemini-4-hydrogen"            # 空なら既定モデル。Geminiの名称変更時はここで指定
 
 window:
   timezone: Asia/Tokyo
