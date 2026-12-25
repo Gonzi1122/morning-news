@@ -6,6 +6,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -100,12 +102,17 @@ def build_script(cfg, news, start, end, dry=False):
 素材:
 {material}"""
     model = cfg["summarizer"].get("model")
-    if provider == "gemini":
-        return call_gemini(prompt, model or "gemini-2.5-flash")
-    import anthropic
-    msg = anthropic.Anthropic().messages.create(
-        model=model or MODEL, max_tokens=8000, messages=[{"role": "user", "content": prompt}])
-    return msg.content[0].text.strip()
+    try:
+        if provider == "gemini":
+            return call_gemini(prompt, model or "gemini-2.5-flash")
+        import anthropic
+        msg = anthropic.Anthropic().messages.create(
+            model=model or MODEL, max_tokens=8000, messages=[{"role": "user", "content": prompt}])
+        return msg.content[0].text.strip()
+    except Exception as e:  # 要約に失敗しても配信は止めず、見出し読み上げに切り替える
+        detail = e.read().decode("utf-8", "replace")[:500] if hasattr(e, "read") else ""
+        print(f"※ 要約に失敗したため見出し読み上げに切り替えます: {e!r} {detail}")
+        return headline_script(news, date_s)
 
 
 def call_gemini(prompt, model):
@@ -113,9 +120,16 @@ def call_gemini(prompt, model):
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
     req = urllib.request.Request(url, body, {
         "Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.load(r)
-    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    for attempt, wait in enumerate((15, 45, 90, None)):  # 混雑(429/5xx)のときは待って再試行
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.load(r)
+            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or wait is None:
+                raise
+            print(f"※ Gemini混雑中({e.code})。{wait}秒後に再試行します ({attempt + 1}/4)")
+            time.sleep(wait)
 
 
 def headline_script(news, date_s):
