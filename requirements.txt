@@ -1,0 +1,5 @@
+feedparser
+anthropic
+edge-tts
+pyyaml
+tzdata

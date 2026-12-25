@@ -1,0 +1,53 @@
+# 毎朝ニュース設定（ここを書き換えるだけでカスタマイズできます）
+
+podcast:
+  title: 毎朝ニュース
+  description: 前日6時から当日6時までの主要ニュースを、毎朝音声でお届けします。
+  # 配信先URL（GitHub Pages の公開URLに合わせて変更）
+  base_url: https://gonzi1122.github.io/morning-news
+
+# 原稿づくりの方式
+#   none   : 完全無料。見出しを読み上げるだけ
+#   gemini : 無料枠あり。要約して聞きやすい原稿にする（GEMINI_API_KEY が必要）
+#   claude : 有料。最も自然（ANTHROPIC_API_KEY が必要）
+summarizer:
+  provider: gemini
+  model: ""            # 空なら既定モデル。Geminiの名称変更時はここで指定
+
+window:
+  timezone: Asia/Tokyo
+  end_hour: 6          # 対象期間の終了時刻（当日6:00）。開始はその24時間前
+
+episode:
+  target_minutes: 7    # 1回の目安の長さ
+  max_items_per_category: 8
+
+voice:
+  name: ja-JP-NanamiNeural   # 女性の声。他: ja-JP-AoiNeural（高め・明るい）, ja-JP-MayuNeural
+  rate: "+0%"                # 話す速さ 例: "-10%" でゆっくり
+  pitch: "+0Hz"
+
+# 読み上げ順。enabled を false にするとそのカテゴリを外せます
+categories:
+  - name: 政治
+    enabled: true
+    feeds: ["https://www3.nhk.or.jp/rss/news/cat4.xml"]
+  - name: 経済
+    enabled: true
+    feeds: ["https://www3.nhk.or.jp/rss/news/cat5.xml"]
+  - name: 国際
+    enabled: true
+    feeds: ["https://www3.nhk.or.jp/rss/news/cat6.xml"]
+  - name: 社会
+    enabled: true
+    feeds: ["https://www3.nhk.or.jp/rss/news/cat1.xml"]
+  - name: 科学・医療
+    enabled: false
+    feeds: ["https://www3.nhk.or.jp/rss/news/cat3.xml"]
+  - name: スポーツ
+    enabled: false
+    feeds: ["https://www3.nhk.or.jp/rss/news/cat7.xml"]
+  - name: 地域
+    enabled: true
+    # 検索語で地域ニュースを取得（Google News）。複数指定可
+    google_news_queries: ["東京都"]
