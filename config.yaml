@@ -31,22 +31,22 @@ voice:
 categories:
   - name: 政治
     enabled: true
-    feeds: ["https://www3.nhk.or.jp/rss/news/cat4.xml"]
+    google_news_queries: ["政治"]
   - name: 経済
     enabled: true
-    feeds: ["https://www3.nhk.or.jp/rss/news/cat5.xml"]
+    feeds: ["https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja"]
   - name: 国際
     enabled: true
-    feeds: ["https://www3.nhk.or.jp/rss/news/cat6.xml"]
+    feeds: ["https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja"]
   - name: 社会
     enabled: true
-    feeds: ["https://www3.nhk.or.jp/rss/news/cat1.xml"]
+    feeds: ["https://news.google.com/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP:ja"]
   - name: 科学・医療
     enabled: false
-    feeds: ["https://www3.nhk.or.jp/rss/news/cat3.xml"]
+    feeds: ["https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=ja&gl=JP&ceid=JP:ja"]
   - name: スポーツ
     enabled: false
-    feeds: ["https://www3.nhk.or.jp/rss/news/cat7.xml"]
+    feeds: ["https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ja&gl=JP&ceid=JP:ja"]
   - name: 地域
     enabled: true
     # 検索語で地域ニュースを取得（Google News）。複数指定可
