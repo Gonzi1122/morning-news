@@ -8,6 +8,14 @@
     <itunes:author>毎朝ニュース</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>2026年12月27日の毎朝ニュース</title>
+      <description>政治、経済、国際、社会、地域のニュース</description>
+      <pubDate>Sun, 27 Dec 2026 06:00:00 +0900</pubDate>
+      <guid isPermaLink="false">20261227</guid>
+      <enclosure url="https://gonzi1122.github.io/morning-news/audio/20261227.mp3" length="2323440" type="audio/mpeg"/>
+      <itunes:duration>347</itunes:duration>
+    </item>
+    <item>
       <title>2026年12月26日の毎朝ニュース</title>
       <description>政治、経済、国際、社会、地域のニュース</description>
       <pubDate>Sat, 26 Dec 2026 06:00:00 +0900</pubDate>
