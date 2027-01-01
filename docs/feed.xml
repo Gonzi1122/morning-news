@@ -8,6 +8,14 @@
     <itunes:author>毎朝ニュース</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>2027年01月02日の毎朝ニュース</title>
+      <description>政治、経済、国際、社会、地域のニュース</description>
+      <pubDate>Sat, 02 Jan 2027 06:00:00 +0900</pubDate>
+      <guid isPermaLink="false">20270102</guid>
+      <enclosure url="https://gonzi1122.github.io/morning-news/audio/20270102.mp3" length="2768832" type="audio/mpeg"/>
+      <itunes:duration>437</itunes:duration>
+    </item>
+    <item>
       <title>2027年01月01日の毎朝ニュース</title>
       <description>政治、経済、国際、社会、地域のニュース</description>
       <pubDate>Fri, 01 Jan 2027 06:00:00 +0900</pubDate>
